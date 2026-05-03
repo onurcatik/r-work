@@ -1,0 +1,1 @@
+import{i as s}from"./index-R48L15f9.js";const n={create:async e=>(await s("/reviews",{method:"POST",body:JSON.stringify(e)})).data,listMine:async()=>(await s("/reviews/me")).data,listOpportunities:async()=>(await s("/reviews/opportunities")).data,listForUser:async e=>(await s(`/reviews/user/${e}`)).data,listForGig:async e=>(await s(`/reviews/gig/${e}`)).data};export{n as r};

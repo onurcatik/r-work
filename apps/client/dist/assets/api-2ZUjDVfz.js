@@ -1,0 +1,1 @@
+import{i as e}from"./index-R48L15f9.js";const n={listConversations:async()=>(await e("/messages")).data,getConversationMessages:async s=>(await e(`/messages/${s}`)).data,sendMessage:async s=>(await e("/messages",{method:"POST",body:JSON.stringify(s)})).data};export{n as m};

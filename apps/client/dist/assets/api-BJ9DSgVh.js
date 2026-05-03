@@ -1,0 +1,1 @@
+import{i as e}from"./index-R48L15f9.js";const n={getById:async t=>(await e(`/contracts/${t}`)).data,complete:async t=>(await e(`/contracts/${t}/complete`,{method:"POST",body:JSON.stringify({})})).data};export{n as c};

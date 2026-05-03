@@ -1,0 +1,1 @@
+import{i as t}from"./index-R48L15f9.js";const a={checkout:async e=>(await t("/payments/checkout",{method:"POST",body:JSON.stringify(e)})).data,getLedger:async()=>(await t("/payments/ledger")).data};export{a as p};
