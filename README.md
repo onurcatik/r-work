@@ -1,20 +1,20 @@
 # Upwork Clone - Gig-First Freelancer Marketplace
 
-Bu proje, Upwork tarzı is talebi/teklif akislarini ve Fiverr/Bionluk tarzı gig/paket satis deneyimini ayni MERN monorepo icinde birlestiren freelance marketplace uygulamasidir.
+This project is a freelance marketplace application that combines Upwork-style job request/proposal workflows with Fiverr/Bionluk-style gig/package purchasing inside a single MERN monorepo.
 
-Ana hedef; kullanicilarin gigleri, freelancer profillerini, kategorileri, is taleplerini, yorumlari, review/rating akislarini, mesajlari, odemeleri ve sozlesmeleri tek bir full-stack mimari uzerinden yonetebilmesidir.
+The main goal is to let users manage gigs, freelancer profiles, categories, job requests, comments, reviews/ratings, messages, payments, and contracts through one full-stack architecture.
 
-## Kisa Ozet
+## Quick Summary
 
-- `apps/client`: React + Vite frontend uygulamasi.
+- `apps/client`: React + Vite frontend application.
 - `apps/server`: Express + Mongoose REST API.
-- `packages/shared`: Client ve server tarafinda ortak kullanilan role, permission ve platform sabitleri.
-- Frontend gig-first marketplace deneyimine odaklanir.
-- Backend controller, service, repository, model, route ve validation katmanlariyla moduler tasarlanmistir.
-- Auth sistemi JWT access token, refresh token, secure cookie destegi ve token refresh akisi kullanir.
-- Role sistemi su an bilerek tek genel `user` rolune sadeleştirilmistir; tum permissionlar bu kullaniciya verilir.
+- `packages/shared`: Shared role, permission, and platform constants used by both client and server.
+- The frontend focuses on a gig-first marketplace experience.
+- The backend is modular and follows controller, service, repository, model, route, and validation layers.
+- Authentication uses JWT access tokens, refresh tokens, secure cookie support, and token refresh flow.
+- The role system is intentionally simplified to one general `user` role for now; this user receives all permissions.
 
-## Teknoloji Stack
+## Tech Stack
 
 **Frontend**
 - React 18
@@ -33,7 +33,7 @@ Ana hedef; kullanicilarin gigleri, freelancer profillerini, kategorileri, is tal
 - Mongoose
 - JWT
 - Zod validation
-- Socket.io altyapisi
+- Socket.io foundation
 - Helmet, CORS, rate limiting
 
 **Monorepo**
@@ -41,7 +41,7 @@ Ana hedef; kullanicilarin gigleri, freelancer profillerini, kategorileri, is tal
 - `apps/*`
 - `packages/*`
 
-## Proje Yapisi
+## Project Structure
 
 ```text
 upwork-clone/
@@ -71,13 +71,13 @@ upwork-clone/
         constants/
 ```
 
-## Ana Moduller
+## Core Modules
 
 ### Marketplace
 
-Uygulama gig-first olacak sekilde tasarlanmistir. Ana sayfa ve public listeleme deneyimi gig kartlari, freelancer kartlari ve kategori vitrinleri uzerinden ilerler.
+The application is designed around a gig-first experience. The homepage and public browsing flows revolve around gig cards, freelancer cards, and category showcases.
 
-Desteklenen public alanlar:
+Supported public areas:
 - Home page
 - Gigs listing
 - Gig detail
@@ -88,37 +88,37 @@ Desteklenen public alanlar:
 
 ### Gigs
 
-Gig sistemi Fiverr/Bionluk benzeri hazir hizmet akisidir.
+The gig system is a Fiverr/Bionluk-like ready-to-buy service flow.
 
-Desteklenen ozellikler:
-- Gig listeleme
-- Gig detay sayfasi
-- Basic, Standard, Premium paket yapisi
-- Baslangic fiyati
-- Teslim suresi
-- Review listesi
+Supported features:
+- Gig listing
+- Gig detail page
+- Basic, Standard, Premium package structure
+- Starting price
+- Delivery time
+- Review list
 - Comment section
-- Checkout yonlendirmesi
-- Seller profile baglantisi
+- Checkout redirect
+- Seller profile link
 
 ### Job Requests
 
-Projects modulu Upwork benzeri is talebi mantigiyla korunur.
+The Projects module is preserved as an Upwork-like job request flow.
 
-Desteklenen ozellikler:
+Supported features:
 - Job feed
 - Job detail
 - Job create/publish
-- Proposal/apply akisi
-- Client bilgileri
-- Client history bolumu
-- Save/flag gibi marketplace aksiyonlari icin altyapi
+- Proposal/apply flow
+- Client information
+- Client history section
+- Infrastructure for marketplace actions such as save/flag
 
 ### Categories
 
-Kategori sistemi gig, job ve marketplace filtrelerinin temel taxonomy yapisidir.
+The category system is the core taxonomy layer for gigs, jobs, and marketplace filters.
 
-Category modeli sunlari destekler:
+The Category model supports:
 - `name`
 - `slug`
 - `description`
@@ -130,29 +130,29 @@ Category modeli sunlari destekler:
 - `isActive`
 - `metadata`
 
-Category management ekraninda create, update ve archive akisleri bulunur.
+The category management screen supports create, update, and archive flows.
 
 ### Comments
 
-Comment sistemi review sisteminden ayridir. Review sadece completed contract/order sonrasinda rating icin kullanilir; comment ise gig, freelancer ve category sayfalarinda genel kullanici yorumu olarak calisir.
+The comment system is separate from the review system. Reviews are used only for ratings after completed contracts/orders; comments are general user comments displayed on gig, freelancer, and category pages.
 
-Desteklenen entity tipleri:
+Supported entity types:
 - `gig`
 - `freelancer`
 - `category`
 
-Comment ozellikleri:
-- Public comment listeleme
-- Authenticated comment create
+Comment features:
+- Public comment listing
+- Authenticated comment creation
 - Comment update
 - Soft delete/archive
-- Field-level validation error
-- Rate limit
-- Audit log
-- Notification altyapisi
+- Field-level validation errors
+- Rate limiting
+- Audit logging
+- Notification foundation
 - Reusable `CommentSection`
 
-Backend endpointleri:
+Backend endpoints:
 
 ```text
 GET    /api/v1/comments/:entityType/:entityId
@@ -163,19 +163,19 @@ DELETE /api/v1/comments/:commentId
 
 ### Reviews
 
-Review sistemi completed contract/order sonrasi calisir. Kullanici sadece tamamlanmis bir sozlesme veya gig order icin review gonderebilir.
+The review system works only after a completed contract/order. A user can submit a review only for a completed contract or gig order.
 
-Review ozellikleri:
-- Review opportunity listeleme
-- Review submit
-- Duplicate review engelleme
-- Gig review listesi
-- Freelancer profile review listesi
-- Private feedback gizleme
-- `ratingAverage` ve `reviewCount` guncelleme
-- Profile rating metriklerini guncelleme
+Review features:
+- Review opportunity listing
+- Review submission
+- Duplicate review prevention
+- Gig review list
+- Freelancer profile review list
+- Private feedback hiding
+- `ratingAverage` and `reviewCount` updates
+- Profile rating metric updates
 
-Backend endpointleri:
+Backend endpoints:
 
 ```text
 GET  /api/v1/reviews/me
@@ -187,41 +187,41 @@ POST /api/v1/reviews
 
 ### Contracts and Payments
 
-Contract modulu gig order veya project proposal sonrasinda sozlesme olusturmak icin kullanilir.
+The Contract module is used to create contracts after a gig order or project proposal.
 
-Desteklenen akislar:
+Supported flows:
 - Contract detail
 - Active/completed state transition
-- Escrow release simülasyonu
-- Checkout sonucu contract olusturma
-- Review akisini baslatmak icin completed state
+- Escrow release simulation
+- Contract creation after checkout
+- Completed state required to start the review flow
 
 ### Messages and Notifications
 
-Mesajlasma ve notification modulleri marketplace akislarina baglanacak sekilde hazirlanmistir.
+Messaging and notification modules are prepared to connect with marketplace workflows.
 
-Kullanim alanlari:
-- Seller mesajlasma
+Use cases:
+- Seller messaging
 - Contract/gig context
-- Review/comment bildirimleri
-- System alert
+- Review/comment notifications
+- System alerts
 
-## Kurulum
+## Setup
 
-1. Bagimliliklari yukle:
+1. Install dependencies:
 
 ```bash
 npm install
 ```
 
-2. Environment dosyalarini olustur:
+2. Create environment files:
 
 ```bash
 cp apps/server/.env.example apps/server/.env
 cp apps/client/.env.example apps/client/.env
 ```
 
-3. `apps/server/.env` icinde gerekli degerleri kontrol et:
+3. Check the required values in `apps/server/.env`:
 
 ```env
 PORT=5001
@@ -240,19 +240,19 @@ SWAGGER_SERVER_URL=http://localhost:5001
 NODE_ENV=development
 ```
 
-4. `apps/client/.env` icinde API adresini kontrol et:
+4. Check the API URL in `apps/client/.env`:
 
 ```env
 VITE_API_BASE_URL=http://127.0.0.1:5001/api/v1
 ```
 
-5. Uygulamayi baslat:
+5. Start the application:
 
 ```bash
 npm run dev
 ```
 
-Varsayilan adresler:
+Default URLs:
 
 ```text
 Frontend: http://localhost:5173
@@ -261,9 +261,9 @@ Health:   http://127.0.0.1:5001/api/v1/health
 Docs:     http://127.0.0.1:5001/api/v1/docs
 ```
 
-## Scriptler
+## Scripts
 
-Root seviyesinde:
+At the root level:
 
 ```bash
 npm run dev
@@ -273,7 +273,7 @@ npm run build
 npm run lint
 ```
 
-Workspace bazli:
+Per workspace:
 
 ```bash
 npm run dev --workspace client
@@ -283,9 +283,9 @@ npm run build --workspace server
 npm run build --workspace @upwork-clone/shared
 ```
 
-## API Standartlari
+## API Standards
 
-Backend response formati:
+Backend response format:
 
 ```json
 {
@@ -299,7 +299,7 @@ Backend response formati:
 }
 ```
 
-Validation hatalari field bazli doner:
+Validation errors are returned by field:
 
 ```json
 {
@@ -314,9 +314,9 @@ Validation hatalari field bazli doner:
 }
 ```
 
-Frontend `httpClient` bu hatalari `error.fieldErrors` olarak yakalar.
+The frontend `httpClient` catches these errors as `error.fieldErrors`.
 
-## Onemli API Endpointleri
+## Important API Endpoints
 
 ```text
 Auth:
@@ -367,11 +367,11 @@ Notifications:
 GET /api/v1/notifications
 ```
 
-## Frontend Veri Akisi
+## Frontend Data Flow
 
-Frontend server state icin TanStack Query kullanir.
+The frontend uses TanStack Query for server state.
 
-Ornek query key stratejileri:
+Example query key strategies:
 
 ```text
 ["gigs", "list", filters]
@@ -384,24 +384,24 @@ Ornek query key stratejileri:
 ["categories", "list", filters]
 ```
 
-Mutation sonrasi ilgili query cache invalidate edilir.
+Related query caches are invalidated after mutations.
 
-Ornek:
-- Comment create sonrasi `["comments", entityType, entityId]`
-- Review submit sonrasi `reviews`, `gig`, `gigs`, `profile`, `profiles`, `home`
-- Category create/update/delete sonrasi `categories`
+Examples:
+- After comment creation: `["comments", entityType, entityId]`
+- After review submission: `reviews`, `gig`, `gigs`, `profile`, `profiles`, `home`
+- After category create/update/delete: `categories`
 
 ## Seed Data
 
-Seed payloadlari su dosyada tutulur:
+Seed payloads live in:
 
 ```text
 apps/server/src/database/seed-data.js
 ```
 
-Bu dosya otomatik insert calistirmaz. Demo veri, test scriptleri veya migration akislari icin kaynak payload olarak kullanilir.
+This file does not automatically insert data. It is a source payload for demo data, test scripts, or migration flows.
 
-Seed kapsaminda sunlar vardir:
+Seed coverage includes:
 - Demo users
 - Categories
 - Skills
@@ -418,81 +418,81 @@ Seed kapsaminda sunlar vardir:
 - Comments
 - Reports
 
-## Siklikla Karsilasilan Sorunlar
+## Common Issues
 
-### CORS hatasi
+### CORS error
 
-Belirti:
+Symptom:
 
 ```text
 No Access-Control-Allow-Origin header is present
 ```
 
-Cozum:
-- Server `.env` icindeki `CLIENT_URLS` degerine frontend portunu ekle.
-- Vite bazen `5173`, bazen `5174` kullanabilir.
-- Server yeniden baslat.
+Fix:
+- Add the frontend port to `CLIENT_URLS` in the server `.env`.
+- Vite may use `5173` or `5174`.
+- Restart the server.
 
 ### Port already in use
 
-Belirti:
+Symptom:
 
 ```text
 EADDRINUSE: address already in use 127.0.0.1:5001
 ```
 
-Cozum:
-- Ayni portta calisan eski backend surecini kapat.
-- Sadece frontend calistirmak icin `npm run dev:client` kullan.
-- Sadece backend calistirmak icin `npm run dev:server` kullan.
+Fix:
+- Stop the old backend process running on the same port.
+- Use `npm run dev:client` to run only the frontend.
+- Use `npm run dev:server` to run only the backend.
 
 ### Validation failed
 
-Genelde frontend payload ile backend Zod schema uyusmadiginda olur.
+This usually happens when the frontend payload does not match the backend Zod schema.
 
-Kontrol et:
-- ObjectId alanlari 24 karakter MongoDB ObjectId formatinda mi?
-- Required alanlar bos mu?
-- `entityType` enum degeri dogru mu?
-- Form payload backend schema ile ayni alan adlarini mi kullaniyor?
+Check:
+- Are ObjectId fields valid 24-character MongoDB ObjectIds?
+- Are required fields empty?
+- Is the `entityType` enum value correct?
+- Does the form payload use the same field names as the backend schema?
 
-### Review opportunity gorunmuyor
+### Review opportunity not visible
 
-Review sadece completed contract/order icin olusur.
+Reviews are available only for completed contracts/orders.
 
-Kontrol et:
-- Contract status `completed` mi?
-- Ayni contract icin daha once review gonderildi mi?
-- Kullanici contract participant mi?
+Check:
+- Is the contract status `completed`?
+- Has a review already been submitted for the same contract?
+- Is the user a participant in the contract?
 
 ### Rate limit
 
-Belirti:
+Symptom:
 
 ```text
 Too many API requests
 ```
 
-Cozum:
-- Kisa sure bekle veya dev server'i yeniden baslat.
-- `.env` icindeki `RATE_LIMIT_MAX_REQUESTS` degerini development icin artirabilirsin.
+Fix:
+- Wait briefly or restart the dev server.
+- You can increase `RATE_LIMIT_MAX_REQUESTS` in `.env` for development.
 
-## Guvenlik Notlari
+## Security Notes
 
-- Gercek JWT secret ve MongoDB connection string degerleri repoya commit edilmemelidir.
-- `.env.example` production secret icermemelidir.
-- Production ortaminda `COOKIE_SECURE=true` kullanilmalidir.
-- Payment, payout ve escrow akislarinda gercek provider webhook dogrulamasi zorunludur.
+- Real JWT secrets and MongoDB connection strings should never be committed to the repository.
+- `.env.example` should not contain production secrets.
+- Use `COOKIE_SECURE=true` in production.
+- Real payment, payout, and escrow flows must verify provider webhooks.
 
-## Build Dogrulama
+## Build Verification
 
-Tum workspace paketlerini derlemek icin:
+To build all workspace packages:
 
 ```bash
 npm run build
 ```
 
-Beklenen sonuc:
+Expected result:
 
 ```text
 shared build complete
@@ -500,28 +500,28 @@ server build complete
 vite build success
 ```
 
-## Gelistirme Notlari
+## Development Notes
 
-- Backend is kurallari service katmaninda tutulmalidir.
-- Controller katmani sadece request/response yonetmelidir.
-- Repository katmani database sorgularini soyutlamalidir.
-- Frontend API cagirilari `httpClient` uzerinden yapilmalidir.
-- Hardcoded mock data kullanmak yerine backend bos ise empty state gosterilmelidir.
-- Review ve comment domainleri karistirilmamalidir.
-- Comment genel sayfa yorumu, review ise completed contract sonrasi rating kaydidir.
+- Backend business rules should live in the service layer.
+- Controllers should only manage request/response handling.
+- Repositories should abstract database queries.
+- Frontend API calls should go through `httpClient`.
+- Avoid hardcoded mock data; show empty states when the backend is empty.
+- Do not mix review and comment domains.
+- Comments are general page comments; reviews are rating records after completed contracts.
 
-## Mevcut Durum
+## Current Status
 
-Bu repo su anda gig-first freelance marketplace icin calisan bir temel sunar:
+This repo currently provides a working foundation for a gig-first freelance marketplace:
 
-- Gig vitrini
-- Freelancer profilleri
+- Gig showcase
+- Freelancer profiles
 - Category management
-- Job request akislarinin korunmasi
-- Review/rating sistemi
-- Comment sistemi
-- Contract ve checkout akislari
-- Auth ve token refresh
-- Admin/moderation altyapisi
-- Production'a yakin moduler backend mimarisi
+- Preserved job request flows
+- Review/rating system
+- Comment system
+- Contract and checkout flows
+- Auth and token refresh
+- Admin/moderation foundation
+- Production-oriented modular backend architecture
 
